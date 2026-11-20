@@ -37,6 +37,8 @@ Description: "Bundle FHIR utilizzato per rappresentare il referto di televisita.
     procedure 0..* and
     documentReference 0..*
 
+* entry.resource 1..
+
 * entry[composition] ^short = "Documento clinico della televisita."
 * entry[composition] ^definition = "Composition che rappresenta il referto di televisita e costituisce la risorsa principale del Bundle document."
 * entry[composition].resource only CompositionRefertoTelevisita

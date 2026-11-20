@@ -68,15 +68,7 @@ Description: "Profilo della risorsa Procedure utilizzato per rappresentare le pr
 * reasonCode ^definition = "Motivo clinico, quesito diagnostico o indicazione che ha determinato l'esecuzione della prestazione nell'ambito della televisita."
 
 * reasonReference only Reference(Condition or ObservationTelevisita)
-* reasonReference ^short = "Riferimenti clinici che motivano la procedura."
-* reasonReference ^definition = "Riferimento a condizioni cliniche, osservazioni, richieste o altri elementi clinici che giustificano l'esecuzione della procedura."
-
-// ── Esito, strumentazione, referto e note ────────────────────────────────────
-* outcome ^short = "Parametri rilevanti al fine di caratterizzare la procedura."
-* outcome ^definition = "Elemento utilizzato per gestire la relazione del professionista generata al termine dell'erogazione."
-* outcome ^comment = "Se il risultato contiene solo testo narrativo, può essere catturato usando il CodeableConcept.text."
-* outcome.text ^short = "Testo libero per la relazione alla fine della procedura."
-* outcome.text ^definition = "Testo in linguaggio naturale che descrive l'esito della procedura. Campo disponibile per la relazione nel caso di Teleconsulto oppure Teleassistenza."
+* reasonReference ^short = "Parametri rilevanti al fine di caratterizzare la procedura."
 
 * usedReference ^short = "Strumentazione utilizzata nel corso della procedura."
 * usedReference ^definition = "Riferimento a dispositivi, strumenti, piattaforme o altri elementi utilizzati durante l'erogazione della prestazione, ove rilevanti."

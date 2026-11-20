@@ -4,60 +4,49 @@ Id: CompositionRefertoTelevisita
 Description: "Profilo della Composition utilizzata nel contesto della Televisita. Rappresenta il documento clinico strutturato prodotto al termine di una sessione di televisita, includendo tutte le sezioni cliniche e amministrative previste dal D.M. Salute 19 novembre 2025, pubblicato in GU Serie Generale n. 301 del 30 dicembre 2025 recante Disciplina del trattamento dei dati personali nell'ambito della infrastruttura della Piattaforma nazionale telemedicina."
 * ^status = #draft
 
+* identifier 1..
 * identifier ^short = "Identificativo univoco del referto di televisita."
-* identifier ^definition = "Identificativo univoco e persistente assegnato al referto di televisita. Consente di referenziare il documento in modo non ambiguo all'interno dei sistemi informativi sanitari."
 
 * type from vsTipologiaDocumentale (required)
-* type ^short = "Tipologia del documento clinico."
-* type ^definition = "Codifica della tipologia documentale del referto di televisita. Il valore è vincolato al ValueSet VsTipologiaDocumentale che include i codici LOINC previsti per la telemedicina."
+* type ^short = "Tipo di Composition."
+
+* date ^short = "Data di modifica del documento."
+* date ^definition = "Data e ora in cui il referto di televisita è stato redatto o modificato dal medico refertante."
+
 
 * subject only Reference(PatientTelevisita)
 * subject ^short = "Paziente a cui si riferisce il referto."
 * subject ^definition = "Riferimento al paziente che ha effettuato la televisita. Deve essere conforme al profilo PatientTelevisita."
 
+//TODO: da inserire il riferimento all'encounter dalla composition anche nelle altre guide
 * encounter only Reference(EncounterTelevisita)
 * encounter ^short = "Visita o sessione di televisita a cui il referto è associato."
 * encounter ^definition = "Riferimento all'Encounter che rappresenta la sessione di televisita nel corso della quale è stato prodotto il referto."
 
-* date ^short = "Data e ora di compilazione del referto."
-* date ^definition = "Data e ora in cui il referto di televisita è stato redatto o modificato dal medico refertante."
-
-* author only Reference(PractitionerRoleTelevisita or OrganizationT1)
+* author only Reference(PractitionerRoleTelevisita or OrganizationT1 or PractitionerTelevisita)
 * author ^short = "Medico refertante o struttura sanitaria autore del documento."
-* author ^definition = "Professionista sanitario (nella sua veste di ruolo) o struttura sanitaria che ha redatto il referto di televisita. In genere corrisponde allo specialista che ha condotto la sessione."
 
 * title ^short = "Titolo del documento di televisita."
-* title ^definition = "Titolo leggibile del referto. Il valore è fissato a 'Referto di Televisita'."
+* title 1..1
+* title = "Referto di specialistica per la televisita" (exactly)
 
 * attester ^slicing.discriminator.type = #value
 * attester ^slicing.discriminator.path = "mode"
 * attester ^slicing.rules = #open
 * attester ^short = "Professionisti che attestano la validità del referto."
-* attester ^definition = "Professionisti che attestano la validità del documento. Se la risorsa è creata a fine documentale uno degli attester dovrebbe essere il firmatario, ovvero chi allega la firma digitale al documento."
 * attester contains legalAuthenticator 1..1
 * attester[legalAuthenticator].mode = #legal
-* attester[legalAuthenticator].mode ^short = "Modalità di attestazione: firma legale."
 * attester[legalAuthenticator].time 1..
 * attester[legalAuthenticator].time ^short = "Data e ora della firma del referto."
-* attester[legalAuthenticator].time ^definition = "Data e ora in cui il medico refertante ha firmato digitalmente il documento."
 * attester[legalAuthenticator].party 1..
 * attester[legalAuthenticator].party only Reference(PractitionerTelevisita or PractitionerRoleTelevisita)
 * attester[legalAuthenticator].party ^short = "Medico firmatario del referto."
-* attester[legalAuthenticator].party ^definition = "Riferimento al professionista sanitario (PractitionerRoleTelevisita) che ha apposto la firma legale al referto di televisita."
 
 * relatesTo ^short = "Documenti clinici correlati al referto."
-* relatesTo ^definition = "Riferimenti ad altri documenti correlati, ad esempio una precedente versione del referto, una richiesta di consulto o documentazione di sessioni precedenti."
 
-* event.code ^short = "Tipo di attività clinica svolta nella televisita."
-* event.code ^definition = "Codifica dell'evento clinico documentato nel referto. Tipicamente descrive la tipologia di accesso o atto medico effettuato in modalità remota."
-* event.code from http://terminology.hl7.org/ValueSet/v3-ActCode
-
-* title 1..1
-* title = "Referto di Televisita"
-
-* date 1..1
-* type = http://loinc.org#75496-0 "Telehealth Note"
-
+// * event.code ^short = "Tipo di attività clinica svolta nella televisita."
+// * event.code ^definition = "Codifica dell'evento clinico documentato nel referto. Tipicamente descrive la tipologia di accesso o atto medico effettuato in modalità remota."
+// * event.code from http://terminology.hl7.org/ValueSet/v3-ActCode
 
 // Sezionamento e slicing delle sezioni interne
 * section ^slicing.discriminator.type = #value
@@ -77,8 +66,10 @@ Description: "Profilo della Composition utilizzata nel contesto della Televisita
     suggerimentiPerMedicoPrescrittore 0..1 and
     accertamentiControlliConsigliati 0..1 and
     terapiaFarmacologicaConsigliata 0..1 and
-    prestazioni 1..* and
+    prestazioni 1..0 and
     allegati 0..1
+
+* section.entry 1..
 
 // Slice: questitoDiagnostico
 * section[questitoDiagnostico] ^sliceName = "questitoDiagnostico"
@@ -97,8 +88,8 @@ Description: "Profilo della Composition utilizzata nel contesto della Televisita
 * section[InquadramentoClinicoIniziale].section ^slicing.rules = #open
 * section[InquadramentoClinicoIniziale].section contains
     anamnesi 0..1 and
-    allergie 0..* and
-    terapiaFarmacologicaInAtto 0..* and
+    allergie 0.. and
+    terapiaFarmacologicaInAtto 0.. and
     esameObiettivo 0..1
 
 * section[InquadramentoClinicoIniziale].section[anamnesi] ^sliceName = "anamnesi"

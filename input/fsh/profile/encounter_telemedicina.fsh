@@ -15,11 +15,10 @@ Description: "Profilo della risorsa Encounter utilizzato per rappresentare la vi
 * identifier contains codiceNosologico 1..1
 * identifier[codiceNosologico] ^short = "Codice nosologico dell'incontro."
 * identifier[codiceNosologico] ^definition = "Identificativo univoco dell'incontro di telemedicina nel sistema informativo della struttura erogante (numero di accettazione, codice nosologico)."
+* identifier[codiceNosologico].system 1..1
+* identifier[codiceNosologico].value 1..1
 * identifier[codiceNosologico].system = "http://hl7.it/fhir/televisita/sid/codiceNosologico" (exactly)
 
-// ── Stato ───────────────────────────────────────────────────────────────────
-* status ^short = "Stato attuale dell'incontro."
-* status ^definition = "Stato attuale dell'incontro. Possibili valori: planned | arrived | triaged | in-progress | onleave | finished | cancelled"
 
 // ── Classificazione e tipo ──────────────────────────────────────────────────
 * class from VsClassEncounterTelevisita (required)
@@ -57,14 +56,13 @@ Description: "Profilo della risorsa Encounter utilizzato per rappresentare la vi
 // ── Periodo ─────────────────────────────────────────────────────────────────
 * period ^short = "Data e ora di inizio e di fine dell'incontro."
 * period ^definition = "Intervallo temporale che indica l'inizio e la fine effettiva della televisita."
-* period ^comment = "Se non è (ancora) nota, la fine del Periodo può essere omessa."
 
 // ── Motivazione e diagnosi ──────────────────────────────────────────────────
 * reasonCode ^short = "Motivazione clinica della televisita."
 * reasonCode ^definition = "Descrive il quesito clinico, il motivo della visita o la problematica sanitaria che ha determinato l'erogazione della televisita."
 
 * reasonReference only Reference(ProcedureTelevisita)
-* reasonReference ^short = "Motivo scatenante l'incontro (Procedure)."
+* reasonReference ^short = "Procedura operativa per il quale si è svolto l'incontro."
 * reasonReference ^definition = "Riferimento alla Procedure che ha motivato o è correlata all'incontro di telemedicina."
 
 * diagnosis ^short = "Diagnosi associate all'incontro."

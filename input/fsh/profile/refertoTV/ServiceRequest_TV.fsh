@@ -24,63 +24,44 @@ Description: "Profilo della risorsa ServiceRequest utilizzata per rappresentare 
 * requisition.type.coding[tipoRicetta].code from vs-tipo-ricetta (required)
 * requisition.system obeys requisition-system
 
-* status 1..1
 * status ^short = "Stato della richiesta"
-* status ^definition = "Stato della richiesta o prescrizione di televisita."
-* status ^comment = "Nel caso di una richiesta/prescrizione attiva il valore atteso è generalmente 'active'. Gli stati relativi all'esecuzione della prestazione sono rappresentati dalle risorse di evento, quali Appointment, Encounter o Task."
 
-* intent 1..1
 * intent ^short = "Intento della richiesta"
 * intent ^definition = "Intento della ServiceRequest. Nel caso di prescrizione o richiesta specialistica il valore atteso è generalmente 'order'."
-* intent ^comment = "L'intento qualifica il significato della richiesta e ne modifica l'interpretazione."
 
-* category 1..*
-* category ^short = "Classificazione della richiesta"
-* category ^definition = "Classificazione della prestazione richiesta, ad esempio branca specialistica, ambito clinico o servizio di telemedicina."
-* category from specialita-mediche (preferred)
+* orderDetail ^short = "Dettagli aggiuntivi della richiesta"
+* orderDetail ^slicing.discriminator.type = #value
+* orderDetail ^slicing.discriminator.path = "coding.system"
+* orderDetail ^slicing.rules = #open
+* orderDetail ^slicing.ordered = false
+* orderDetail contains
+    specialita 0..1 and
+* orderDetail[specialita] ^short = "Specialità medica richiesta."
+* orderDetail[specialita].coding 1..1
+* orderDetail[specialita].coding.system 1..1
+* orderDetail[specialita].coding.system = "http://hl7.it/fhir/teleconsulto/CodeSystem/csspecialityPractitionerRole" (exactly)
+* orderDetail[specialita] from ValueSet_specialita_PractitionerRole (required)
 
 * priority 0..1
 * priority ^short = "Priorità della richiesta"
 * priority ^definition = "Priorità associata alla richiesta o prescrizione della prestazione."
-* priority ^comment = "Può essere utilizzata per rappresentare la priorità clinico-organizzativa della richiesta, ove disponibile."
 
 //* code 1..1
 * code ^short = "Prestazione richiesta"
 * code ^definition = "Codice della prestazione richiesta o prescritta. Nel contesto della televisita rappresenta la prestazione specialistica richiesta, eventualmente erogabile in modalità televisita."
-
-* code.coding 1..*
-* code.coding ^short = "Codifica della prestazione"
-* code.coding ^definition = "Codice della prestazione secondo il sistema terminologico di riferimento."
 * code.coding ^slicing.discriminator.type = #value
-* code.coding ^slicing.discriminator.path = "system"
+* code.coding ^slicing.discriminator.path = "extension.value"
 * code.coding ^slicing.rules = #open
-* code.coding contains
-    codiceNomenclatoreTariffario 0..1 and
-    codiceCatalogoRegionalePrestazione 0..1
-
-* code.coding[codiceNomenclatoreTariffario] from VsCatalogoNazionalePrestazioni (preferred)
-* code.coding[codiceNomenclatoreTariffario] ^short = "Codice del nomenclatore tariffario nazionale"
-* code.coding[codiceNomenclatoreTariffario] ^definition = "Codifica della prestazione secondo il catalogo o nomenclatore nazionale delle prestazioni."
-* code.coding[codiceNomenclatoreTariffario].system 1..1
-* code.coding[codiceNomenclatoreTariffario].system = $csCatalogoNazionalePrestazioni (exactly)
-* code.coding[codiceNomenclatoreTariffario].system ^short = "Sistema di codifica nazionale"
-* code.coding[codiceNomenclatoreTariffario].code 1..1
-* code.coding[codiceNomenclatoreTariffario].code ^short = "Codice nazionale della prestazione"
-* code.coding[codiceNomenclatoreTariffario].display ^short = "Descrizione della prestazione"
-
-// * code.coding[codiceCatalogoRegionalePrestazione] from $catalogoRegionalePrestazioni (preferred)
-// * code.coding[codiceCatalogoRegionalePrestazione] ^short = "Codice del catalogo regionale della prestazione"
-// * code.coding[codiceCatalogoRegionalePrestazione] ^definition = "Codifica della prestazione secondo il catalogo regionale, ove disponibile."
-// * code.coding[codiceCatalogoRegionalePrestazione].system 1..1
-// * code.coding[codiceCatalogoRegionalePrestazione].system = $csCatalogoRegionalePrestazioni (exactly)
-// * code.coding[codiceCatalogoRegionalePrestazione].system ^short = "Sistema di codifica regionale"
-// * code.coding[codiceCatalogoRegionalePrestazione].code 1..1
-// * code.coding[codiceCatalogoRegionalePrestazione].code ^short = "Codice regionale della prestazione"
-// * code.coding[codiceCatalogoRegionalePrestazione].display ^short = "Descrizione regionale della prestazione"
-
-* orderDetail 0..*
-* orderDetail ^short = "Dettagli aggiuntivi della richiesta"
-* orderDetail ^definition = "Ulteriori dettagli relativi alla prestazione richiesta, incluse eventuali indicazioni organizzative o cliniche."
+* code.coding contains codiceCatalogoRegionalePrestazione 0..1 and codiceCatalogoNazionalePrestazione 0..1
+* code.coding[codiceCatalogoRegionalePrestazione].system ^short = "Identifica il sistema di terminologia"
+* code.coding[codiceCatalogoRegionalePrestazione].system ^definition = "Identificazione del sistema terminologico che definisce il significato del codice. https://terminology.agenas.gov.it/CodeSystem/catalogoRegionalePrestazioni"
+* code.coding[codiceCatalogoRegionalePrestazione].code ^short = "Codice valido per il sistema terminologico di riferimento"
+* code.coding[codiceCatalogoRegionalePrestazione].code ^definition = "Un codice valido per il sistema terminologico di riferimento, i cui valori sono definiti nel CodeSystem dedicato"
+* code.coding[codiceCatalogoNazionalePrestazione].code from VsCatalogoNazionalePrestazioni (preferred)
+* code.coding[codiceCatalogoNazionalePrestazione].system ^short = "Identifica il sistema di terminologia"
+* code.coding[codiceCatalogoNazionalePrestazione].system ^definition = "Identificazione del sistema terminologico che definisce il significato del codice."
+* code.coding[codiceCatalogoNazionalePrestazione].code ^short = "Codice valido per il sistema terminologico di riferimento"
+* code.coding[codiceCatalogoNazionalePrestazione].code ^definition = "Un codice valido per il sistema terminologico di riferimento, i cui valori sono definiti nel CodeSystem dedicato"
 
 * subject 1..1
 * subject only Reference(PatientTelevisita)
