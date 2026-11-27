@@ -146,8 +146,10 @@ Description: "Compositiondel referto clinico della televisita pneumologica di Ma
 Usage: #example
 * status = #final
 * id = "aa011502-6ad2-430b-a439-01dddc36fd4e"
+* identifier.system = "urn:ietf:rfc:3986"
+* identifier.value = "urn:uuid:aa011502-6ad2-430b-a439-01dddc36fd4e"
 * type = $loinc#75496-0 "Telehealth Note"
-* title = "Referto di Televisita"
+* title = "Referto di specialistica per la televisita"
 * subject = Reference(Patient/2e7e0fe3-f0bf-4e0a-8228-b8e7fcec8c82)
 * encounter = Reference(Encounter/a2aaf911-51e7-4e38-a7ca-2817c0fcc6d2)
 * date = "2025-06-16T10:30:00+02:00"

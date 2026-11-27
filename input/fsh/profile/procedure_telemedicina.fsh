@@ -8,7 +8,7 @@ Description: "Profilo della risorsa Procedure utilizzato per rappresentare le pr
 * . ^short = "Procedura eseguita durante la televisita."
 
 // ── Estensioni ───────────────────────────────────────────────────────────────
-* extension contains http://hl7.org/fhir/StructureDefinition/procedure-method|5.3.0 named ModalitaEsecuzioneProcedura 0..1
+* extension contains http://hl7.org/fhir/StructureDefinition/procedure-method named ModalitaEsecuzioneProcedura 0..1
 * extension[ModalitaEsecuzioneProcedura] ^short = "Modalità di esecuzione della procedura operativa."
 * extension[ModalitaEsecuzioneProcedura] ^definition = "Descrizione della modalità pratica con cui è stata eseguita la procedura operativa nell'ambito della televisita."
 

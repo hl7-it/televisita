@@ -16,11 +16,11 @@ Alias: $V3RoleCode                        = http://terminology.hl7.org/CodeSyste
 
 // --- Estensioni FHIR ---
 Alias: $patient-birthPlace                = http://hl7.org/fhir/StructureDefinition/patient-birthPlace
-Alias: $iso21090-ADXP-houseNumber         = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber|5.3.0
-Alias: $iso21090-ADXP-streetName          = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName|5.3.0
-Alias: $iso21090-ADXP-streetNameBase      = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetNameBase|5.3.0
-Alias: $iso21090-ADXP-streetNameType      = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetNameType|5.3.0
-Alias: $iso21090-SC-coding                = http://hl7.org/fhir/StructureDefinition/iso21090-SC-coding|5.3.0
+Alias: $iso21090-ADXP-houseNumber         = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber
+Alias: $iso21090-ADXP-streetName          = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName
+Alias: $iso21090-ADXP-streetNameBase      = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetNameBase
+Alias: $iso21090-ADXP-streetNameType      = http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetNameType
+Alias: $iso21090-SC-coding                = http://hl7.org/fhir/StructureDefinition/iso21090-SC-coding
 
 // --- Profili HL7 IT ---
 Alias: $Address                           = http://hl7.it/fhir/StructureDefinition/Address

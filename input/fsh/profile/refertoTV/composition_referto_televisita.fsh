@@ -66,10 +66,10 @@ Description: "Profilo della Composition utilizzata nel contesto della Televisita
     suggerimentiPerMedicoPrescrittore 0..1 and
     accertamentiControlliConsigliati 0..1 and
     terapiaFarmacologicaConsigliata 0..1 and
-    prestazioni 1..0 and
+    prestazioni 1..1 and
     allegati 0..1
 
-* section.entry 1..
+* section.entry 0..*
 
 // Slice: questitoDiagnostico
 * section[questitoDiagnostico] ^sliceName = "questitoDiagnostico"
@@ -138,6 +138,7 @@ Description: "Profilo della Composition utilizzata nel contesto della Televisita
 * section[referto] ^short = "Referto della televisita."
 * section[referto] ^definition = "Sezione principale del documento, contenente il referto clinico prodotto dallo specialista al termine della sessione di televisita."
 * section[referto].entry only Reference(ObservationTelevisita)
+* section[referto].entry 1..*
 * section[referto].code = $loinc#47045-0
 
 // Slice: diagnosi
@@ -181,6 +182,7 @@ Description: "Profilo della Composition utilizzata nel contesto della Televisita
 * section[prestazioni] ^short = "Prestazioni specialistiche erogate durante la televisita."
 * section[prestazioni] ^definition = "Sezione obbligatoria contenente le prestazioni specialistiche erogate nel corso della sessione di televisita, identificate tramite codici del Catalogo Nazionale delle Prestazioni."
 * section[prestazioni].entry only Reference(ProcedureTelevisita)
+* section[prestazioni].entry 1..*
 * section[prestazioni].code = $loinc#62387-6
 
 // Slice: allegati

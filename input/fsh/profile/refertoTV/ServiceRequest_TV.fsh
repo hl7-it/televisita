@@ -35,7 +35,7 @@ Description: "Profilo della risorsa ServiceRequest utilizzata per rappresentare 
 * orderDetail ^slicing.rules = #open
 * orderDetail ^slicing.ordered = false
 * orderDetail contains
-    specialita 0..1 and
+    specialita 0..1
 * orderDetail[specialita] ^short = "Specialità medica richiesta."
 * orderDetail[specialita].coding 1..1
 * orderDetail[specialita].coding.system 1..1
@@ -116,4 +116,3 @@ Invariant: requisition-system
 Description: "Il system deve seguire questa struttura: 'http://www.[nome prodotto o fornitore].it/identifiers/requisition'"
 Severity: #error
 Expression: "matches('^http://www\\\\..+\\\\.it/identifiers/requisition$')"
-
