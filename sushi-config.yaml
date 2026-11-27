@@ -57,6 +57,8 @@ pages:
       title: Composition - Referto di Televisita
     map-patient.xml:
       title: Patient - Paziente
+    map-practitioner.xml:
+      title: Practitioner - Medico
     map-encounter.xml:
       title: Encounter - Sessione di Televisita
     map-appointment.xml:
@@ -67,6 +69,10 @@ pages:
       title: AllergyIntolerance - Allergie
     map-medicationrequest.xml:
       title: MedicationRequest - Terapia Consigliata
+    map-medicationstatement.xml:
+      title: MedicationStatement - Terapia in Atto
+    map-observation.xml:
+      title: Observation - Osservazioni Cliniche
     map-procedure.xml:
       title: Procedure - Prestazioni
     map-organization.xml:
